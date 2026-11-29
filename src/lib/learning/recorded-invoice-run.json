@@ -1,0 +1,1537 @@
+{
+  "formatVersion": 1,
+  "id": "8431cef9-5c73-4a88-81e7-d30ee9b46bab",
+  "createdAt": "2026-10-27T17:09:44.600Z",
+  "finishedAt": "2026-10-27T17:10:42.156Z",
+  "datasetVersion": "invoices-v1.0.0",
+  "datasetHash": "46e7ba785bf92d29d26ab4ba070f22254837322f8c111de01e4f9b6e0c06d37d",
+  "scorerVersion": "invoice-exact-v1",
+  "promptVersion": "invoice-prompt-v1",
+  "config": {
+    "candidates": [
+      "baseline",
+      "gemma2:9b"
+    ],
+    "strategy": "schema",
+    "repeats": 1,
+    "temperature": 0,
+    "seed": 42,
+    "maxTokens": 512,
+    "contextTokens": 4096
+  },
+  "status": "completed",
+  "rows": [
+    {
+      "response": "{\"vendor\":\"Northstar Supplies\",\"invoiceNumber\":\"NS-104\",\"invoiceDate\":\"2026-01-15\",\"dueDate\":\"2026-02-14\",\"currency\":\"USD\",\"total\":1250.5}",
+      "latencyMs": 0.5935000000000059,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-01",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Northstar Supplies",
+            "actual": "Northstar Supplies",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "NS-104",
+            "actual": "NS-104",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-01-15",
+            "actual": "2026-01-15",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-02-14",
+            "actual": "2026-02-14",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 1250.5,
+            "actual": 1250.5,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Cedar Studio\",\"invoiceNumber\":\"CS-008\",\"invoiceDate\":\"2026-02-02\",\"dueDate\":\"2026-02-16\",\"currency\":\"GBP\",\"total\":480}",
+      "latencyMs": 0.08074999999999477,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-02",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Cedar Studio",
+            "actual": "Cedar Studio",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "CS-008",
+            "actual": "CS-008",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-02-02",
+            "actual": "2026-02-02",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-02-16",
+            "actual": "2026-02-16",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "GBP",
+            "actual": "GBP",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 480,
+            "actual": 480,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Plain Paper Co\",\"invoiceNumber\":\"PP-33\",\"invoiceDate\":\"2026-03-04\",\"dueDate\":null,\"currency\":\"USD\",\"total\":75.25}",
+      "latencyMs": 0.026749999999992724,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-03",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Plain Paper Co",
+            "actual": "Plain Paper Co",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "PP-33",
+            "actual": "PP-33",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-03-04",
+            "actual": "2026-03-04",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 75.25,
+            "actual": 75.25,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Harbor Repair\",\"invoiceNumber\":\"HR-7\",\"invoiceDate\":\"2026-04-10\",\"dueDate\":\"2026-04-20\",\"currency\":null,\"total\":300}",
+      "latencyMs": 0.021541000000013355,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-04",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Harbor Repair",
+            "actual": "Harbor Repair",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "HR-7",
+            "actual": "HR-7",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-04-10",
+            "actual": "2026-04-10",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-04-20",
+            "actual": "2026-04-20",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 300,
+            "actual": 300,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":null,\"invoiceNumber\":null,\"invoiceDate\":null,\"dueDate\":null,\"currency\":null,\"total\":null}",
+      "latencyMs": 0.10383300000000872,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-05",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": false,
+        "fieldAccuracy": 0,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Atlas Labs",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "AL-900",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-05-06",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-06-05",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "total",
+            "expected": 2400,
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":null,\"invoiceNumber\":null,\"invoiceDate\":null,\"dueDate\":null,\"currency\":null,\"total\":null}",
+      "latencyMs": 0.018292000000002417,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-06",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": false,
+        "fieldAccuracy": 0,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Silver Oak Services",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "SO-41",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-06-12",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-06-26",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "currency",
+            "expected": "EUR",
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          },
+          {
+            "field": "total",
+            "expected": 240,
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Maple Hardware\",\"invoiceNumber\":\"MH-12\",\"invoiceDate\":\"2026-07-01\",\"dueDate\":\"2026-07-31\",\"currency\":\"CAD\",\"total\":113}",
+      "latencyMs": 0.035165999999975384,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-07",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Maple Hardware",
+            "actual": "Maple Hardware",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "MH-12",
+            "actual": "MH-12",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-07-01",
+            "actual": "2026-07-01",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-07-31",
+            "actual": "2026-07-31",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "CAD",
+            "actual": "CAD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 113,
+            "actual": 113,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Delta Consulting\",\"invoiceNumber\":\"DC-88\",\"invoiceDate\":\"2026-08-09\",\"dueDate\":\"2026-08-23\",\"currency\":\"USD\",\"total\":900}",
+      "latencyMs": 0.026416999999980817,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-08",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Delta Consulting",
+            "actual": "Delta Consulting",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "DC-88",
+            "actual": "DC-88",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-08-09",
+            "actual": "2026-08-09",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-08-23",
+            "actual": "2026-08-23",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 900,
+            "actual": 900,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Ambit Design\",\"invoiceNumber\":\"AD-03\",\"invoiceDate\":null,\"dueDate\":null,\"currency\":\"USD\",\"total\":120}",
+      "latencyMs": 0.018791999999990594,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-09",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Ambit Design",
+            "actual": "Ambit Design",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "AD-03",
+            "actual": "AD-03",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 120,
+            "actual": 120,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Twin Rivers\",\"invoiceNumber\":\"TR-4\",\"invoiceDate\":\"2026-09-01\",\"dueDate\":null,\"currency\":\"USD\",\"total\":null}",
+      "latencyMs": 0.02733299999999872,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-10",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Twin Rivers",
+            "actual": "Twin Rivers",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "TR-4",
+            "actual": "TR-4",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-09-01",
+            "actual": "2026-09-01",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Safe Harbor\",\"invoiceNumber\":\"SH-16\",\"invoiceDate\":\"2026-10-01\",\"dueDate\":\"2026-10-15\",\"currency\":\"USD\",\"total\":65}",
+      "latencyMs": 0.030666999999994005,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-11",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Safe Harbor",
+            "actual": "Safe Harbor",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "SH-16",
+            "actual": "SH-16",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-10-01",
+            "actual": "2026-10-01",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-10-15",
+            "actual": "2026-10-15",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 65,
+            "actual": 65,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\":\"Caf\u00e9 Lumi\u00e8re\",\"invoiceNumber\":\"CL-\u00e912\",\"invoiceDate\":\"2026-10-20\",\"dueDate\":\"2026-11-03\",\"currency\":\"EUR\",\"total\":null}",
+      "latencyMs": 0.017457999999976437,
+      "inputTokens": null,
+      "outputTokens": null,
+      "complete": true,
+      "finishReason": "rules",
+      "modelDigest": null,
+      "caseId": "inv-12",
+      "candidate": "baseline",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": false,
+        "fieldAccuracy": 0.8333333333333334,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Caf\u00e9 Lumi\u00e8re",
+            "actual": "Caf\u00e9 Lumi\u00e8re",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "CL-\u00e912",
+            "actual": "CL-\u00e912",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-10-20",
+            "actual": "2026-10-20",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-11-03",
+            "actual": "2026-11-03",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "EUR",
+            "actual": "EUR",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 1234.56,
+            "actual": null,
+            "correct": false,
+            "kind": "missing"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\": \"Northstar Supplies\", \"invoiceNumber\": \"NS-104\", \"invoiceDate\": \"2026-01-15\", \"dueDate\": \"2026-02-14\", \"currency\": \"USD\", \"total\": 1250.5}",
+      "latencyMs": 3755,
+      "inputTokens": 193,
+      "outputTokens": 68,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-01",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Northstar Supplies",
+            "actual": "Northstar Supplies",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "NS-104",
+            "actual": "NS-104",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-01-15",
+            "actual": "2026-01-15",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-02-14",
+            "actual": "2026-02-14",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 1250.5,
+            "actual": 1250.5,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\": \"Cedar Studio\", \"invoiceNumber\": \"CS-008\", \"invoiceDate\": \"2026-02-02\", \"dueDate\": \"2026-02-16\", \"currency\": \"GBP\", \"total\": 480.0}",
+      "latencyMs": 5754,
+      "inputTokens": 191,
+      "outputTokens": 66,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-02",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Cedar Studio",
+            "actual": "Cedar Studio",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "CS-008",
+            "actual": "CS-008",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-02-02",
+            "actual": "2026-02-02",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-02-16",
+            "actual": "2026-02-16",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "GBP",
+            "actual": "GBP",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 480,
+            "actual": 480,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\": \"Plain Paper Co\", \"invoiceNumber\": \"PP-33\", \"invoiceDate\": \"2026-03-04\", \"dueDate\": null, \"currency\": \"USD\", \"total\": 75.25}",
+      "latencyMs": 4592,
+      "inputTokens": 181,
+      "outputTokens": 56,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-03",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Plain Paper Co",
+            "actual": "Plain Paper Co",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "PP-33",
+            "actual": "PP-33",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-03-04",
+            "actual": "2026-03-04",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 75.25,
+            "actual": 75.25,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\": \"Harbor Repair\", \"invoiceNumber\": \"HR-7\", \"invoiceDate\": \"2026-04-10\", \"dueDate\": \"2026-04-20\", \"currency\": null, \"total\": 300.0}",
+      "latencyMs": 4465,
+      "inputTokens": 194,
+      "outputTokens": 63,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-04",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Harbor Repair",
+            "actual": "Harbor Repair",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "HR-7",
+            "actual": "HR-7",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-04-10",
+            "actual": "2026-04-10",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-04-20",
+            "actual": "2026-04-20",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 300,
+            "actual": 300,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\n  \"vendor\": \"Atlas Labs\",\n  \"invoiceNumber\": \"AL-900\",\n  \"invoiceDate\": \"2026-05-06\",\n  \"dueDate\": \"2026-06-05\",\n  \"currency\": \"USD\",\n  \"total\": 2400.00\n}",
+      "latencyMs": 5290,
+      "inputTokens": 193,
+      "outputTokens": 82,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-05",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Atlas Labs",
+            "actual": "Atlas Labs",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "AL-900",
+            "actual": "AL-900",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-05-06",
+            "actual": "2026-05-06",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-06-05",
+            "actual": "2026-06-05",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 2400,
+            "actual": 2400,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\": \"Silver Oak Services\", \"invoiceNumber\": \"SO-41\", \"invoiceDate\": \"2026-06-12\", \"dueDate\": \"2026-06-26\", \"currency\": \"EUR\", \"total\": 240.0}",
+      "latencyMs": 4708,
+      "inputTokens": 199,
+      "outputTokens": 66,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-06",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Silver Oak Services",
+            "actual": "Silver Oak Services",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "SO-41",
+            "actual": "SO-41",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-06-12",
+            "actual": "2026-06-12",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-06-26",
+            "actual": "2026-06-26",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "EUR",
+            "actual": "EUR",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 240,
+            "actual": 240,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\": \"Maple Hardware\", \"invoiceNumber\": \"MH-12\", \"invoiceDate\": \"2026-07-01\", \"dueDate\": \"2026-07-31\", \"currency\": \"CAD\", \"total\": 113.0}",
+      "latencyMs": 4657,
+      "inputTokens": 220,
+      "outputTokens": 65,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-07",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Maple Hardware",
+            "actual": "Maple Hardware",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "MH-12",
+            "actual": "MH-12",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-07-01",
+            "actual": "2026-07-01",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-07-31",
+            "actual": "2026-07-31",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "CAD",
+            "actual": "CAD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 113,
+            "actual": 113,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\n\"vendor\": \"Delta Consulting\",\n\"invoiceNumber\": \"DC-88\",\n\"invoiceDate\": \"2026-08-09\",\n\"dueDate\": \"2026-08-23\",\n\"currency\": \"USD\",\n\"total\": 900.00\n}",
+      "latencyMs": 5126,
+      "inputTokens": 206,
+      "outputTokens": 74,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-08",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Delta Consulting",
+            "actual": "Delta Consulting",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "DC-88",
+            "actual": "DC-88",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-08-09",
+            "actual": "2026-08-09",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-08-23",
+            "actual": "2026-08-23",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 900,
+            "actual": 900,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\": \"Ambit Design\", \"invoiceNumber\": \"AD-03\", \"invoiceDate\": \"2026-03-04\", \"dueDate\": null, \"currency\": \"USD\", \"total\": 120.0}",
+      "latencyMs": 4013,
+      "inputTokens": 185,
+      "outputTokens": 56,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-09",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": false,
+        "fieldAccuracy": 0.8333333333333334,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Ambit Design",
+            "actual": "Ambit Design",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "AD-03",
+            "actual": "AD-03",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": null,
+            "actual": "2026-03-04",
+            "correct": false,
+            "kind": "invented"
+          },
+          {
+            "field": "dueDate",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 120,
+            "actual": 120,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\"vendor\": \"Twin Rivers\", \"invoiceNumber\": \"TR-4\", \"invoiceDate\": \"2026-09-01\", \"dueDate\": null, \"currency\": \"USD\", \"total\": 100.00}",
+      "latencyMs": 4130,
+      "inputTokens": 200,
+      "outputTokens": 55,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-10",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": false,
+        "fieldAccuracy": 0.8333333333333334,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Twin Rivers",
+            "actual": "Twin Rivers",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "TR-4",
+            "actual": "TR-4",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-09-01",
+            "actual": "2026-09-01",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": null,
+            "actual": null,
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": null,
+            "actual": 100,
+            "correct": false,
+            "kind": "invented"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\n\"vendor\": \"Safe Harbor\",\n\"invoiceNumber\": \"SH-16\",\n\"invoiceDate\": \"2026-10-01\",\n\"dueDate\": \"2026-10-15\",\n\"currency\": \"USD\",\n\"total\": 65.00\n}",
+      "latencyMs": 5486,
+      "inputTokens": 206,
+      "outputTokens": 73,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-11",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Safe Harbor",
+            "actual": "Safe Harbor",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "SH-16",
+            "actual": "SH-16",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-10-01",
+            "actual": "2026-10-01",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-10-15",
+            "actual": "2026-10-15",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "USD",
+            "actual": "USD",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 65,
+            "actual": 65,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "response": "{\n  \"vendor\": \"Caf\u00e9 Lumi\u00e8re\",\n  \"invoiceNumber\": \"CL-\u00e912\",\n  \"invoiceDate\": \"2026-10-20\",\n  \"dueDate\": \"2026-11-03\",\n  \"currency\": \"EUR\",\n  \"total\": 1234.56\n}",
+      "latencyMs": 5553,
+      "inputTokens": 198,
+      "outputTokens": 82,
+      "complete": true,
+      "finishReason": "stop",
+      "modelDigest": "ff02c3702f322b9e075e9568332d96c0a7028002f1a5a056e0a6784320a4db0b",
+      "caseId": "inv-12",
+      "candidate": "gemma2:9b",
+      "repeat": 0,
+      "verdict": {
+        "jsonValid": true,
+        "schemaValid": true,
+        "pass": true,
+        "fieldAccuracy": 1,
+        "fields": [
+          {
+            "field": "vendor",
+            "expected": "Caf\u00e9 Lumi\u00e8re",
+            "actual": "Caf\u00e9 Lumi\u00e8re",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceNumber",
+            "expected": "CL-\u00e912",
+            "actual": "CL-\u00e912",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "invoiceDate",
+            "expected": "2026-10-20",
+            "actual": "2026-10-20",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "dueDate",
+            "expected": "2026-11-03",
+            "actual": "2026-11-03",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "currency",
+            "expected": "EUR",
+            "actual": "EUR",
+            "correct": true,
+            "kind": "correct"
+          },
+          {
+            "field": "total",
+            "expected": 1234.56,
+            "actual": 1234.56,
+            "correct": true,
+            "kind": "correct"
+          }
+        ],
+        "errors": []
+      }
+    }
+  ]
+}

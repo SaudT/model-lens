@@ -10,7 +10,8 @@
     "evals": "tsx evals/run_evals.ts",
     "evals:extraction": "node --import tsx evals/run_extraction.ts",
     "test": "node --import tsx --test tests/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "samples:generate": "node --import tsx scripts/generate-learning-samples.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.102.0",

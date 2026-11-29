@@ -44,3 +44,6 @@ next-env.d.ts
 questions.txt
 # Local extraction experiments (export deliberately when sharing)
 /evals/runs/
+
+# Local budget journal and intermediates
+/work/

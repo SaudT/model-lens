@@ -1,9 +1,11 @@
+import { MODEL_GUIDE, rates, REVIEWED_ON } from "../learning/catalog";
 import type { Provider } from "../api-keys";
 import { INVOICE_CASES } from "./dataset";
 import { INSTRUCTIONS, EXAMPLE } from "./prompt";
 
 export type Candidate = { id: string; label: string; provider: "browser" | "ollama" | Provider; model?: string; pricing?: { input: number; output: number; url: string; checked: string } };
 export const CANDIDATES: readonly Candidate[] = [
+  ...MODEL_GUIDE.map(model => ({id:`${model.provider}:${model.id}`,label:model.name,provider:model.provider,model:model.id,pricing:{...rates(model),url:model.pricingSource,checked:REVIEWED_ON}})),
   { id: "baseline", label: "Rules baseline", provider: "browser" },
   { id: "llama3.2:3b", label: "Llama 3.2 · 3B", provider: "ollama" },
   { id: "qwen2.5:3b", label: "Qwen 2.5 · 3B", provider: "ollama" },
@@ -16,7 +18,10 @@ export function isHosted(provider: string): provider is Provider { return ["open
 export function resolveCandidate(id: string): Candidate | undefined {
   if (typeof id !== "string") return undefined;
   const known = CANDIDATES.find(c => c.id === id);
-  if (known) return known;
+  if (known) {
+    const profile = MODEL_GUIDE.find(model => model.id === known.model && model.provider === known.provider);
+    return profile ? {...known, pricing: {...rates(profile), url: profile.pricingSource, checked: REVIEWED_ON}} : known;
+  }
   const match = /^custom:(openai|anthropic|gemini):([a-zA-Z0-9][a-zA-Z0-9._:-]{0,119})$/.exec(id);
   if (!match || /^(sk-|AIza)/.test(match[2])) return undefined;
   return { id, label: match[2], provider: match[1] as Provider, model: match[2] };

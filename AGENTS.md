@@ -182,3 +182,9 @@ Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` after c
 ## Hosted extraction providers
 
 `models.ts` resolves curated/custom IDs; `hosted.ts` calls fixed official endpoints with visitor-supplied keys; `prompt.ts` shares unchanged extraction instructions with Ollama. Hosted calls are browser-orchestrated via `runHostedExtraction`; the CLI is local-only. Keys stay in page memory unless the user explicitly opts into localStorage. Never read provider keys from environment variables, return provider error bodies, log credentials, or put them in experiment artifacts. Native hosted schemas use basic nullable types; grading remains strict. Custom model sampling and reasoning use provider defaults; record actual request settings in hosted provenance. Unknown usage/prices must remain null, never zero. Do not perform billable integration tests without explicit authorization.
+
+## Beginner learning site (supersedes prior primary workflow)
+
+The main product is now a beginner learning site. Default view is `start`; main navigation is Start, Model guide, Learn, Examples, Sandbox, Cost lab. Invoice extraction and token analysis remain supporting exercises. Keep hash-based client navigation and preserve visited views.
+
+Learning components live in `src/components/learning`; content, dated official model sources, price schedules and actual recorded examples live in `src/lib/learning`. Use this registry for current learning prices; older comparison registries are legacy. Recommendations are editorial and must not pretend to be measured rankings. Never fabricate example responses or usage. The sample generator is maintainer-only, billable, journaled and capped; do not run it or legacy paid evals without authorization. Public learning and recorded examples make no inference calls. Live prompts require visitor keys; never add owner-key fallback. Run tests, lint, typecheck and build. See README for current user/deployment documentation.

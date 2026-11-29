@@ -14,29 +14,32 @@ function providerError(status: number): string {
 }
 
 /** No provider error bodies or caught exception messages are returned: either can contain credentials. */
-export async function runHosted(candidateId: string, text: string, strategy: Strategy, apiKey: string, fetcher: typeof fetch = fetch): Promise<Generation> {
+export async function runHosted(candidateId: string, text: string, strategy: Strategy, apiKey: string, fetcher: typeof fetch = fetch, promptOptions?: { system: string; maxTokens: number }): Promise<Generation> {
   const started = performance.now();
   const failure = (error: string): Generation => ({ response: "", latencyMs: Math.round(performance.now()-started), inputTokens: null, outputTokens: null, complete: false, finishReason: "error", modelDigest: null, error });
   const candidate = resolveCandidate(candidateId);
   if (!candidate || !isHosted(candidate.provider) || !candidate.model || typeof text !== "string" || text.length > 20_000 || !STRATEGIES.includes(strategy) || typeof apiKey !== "string" || !apiKey.trim() || apiKey.length > 512 || /[\r\n]/.test(apiKey)) return failure("Invalid provider, model, key, or request settings.");
   const model = candidate.model;
   const custom = candidate.id.startsWith("custom:");
-  const user = (strategy === "few-shot" ? EXAMPLE + "\n\n" : "") + "Invoice document:\n" + text;
+  const maxTokens = promptOptions?.maxTokens ?? 512;
+  if (![512,1024].includes(maxTokens)) return failure("Invalid output limit");
+  const system = promptOptions?.system ?? INSTRUCTIONS;
+  const user = promptOptions ? text : (strategy === "few-shot" ? EXAMPLE + "\n\n" : "") + "Invoice document:\n" + text;
   let url: string;
   let headers: Record<string,string>;
   let body: Record<string, unknown>;
   if (candidate.provider === "openai") {
     url = "https://api.openai.com/v1/chat/completions";
     headers = { Authorization: `Bearer ${apiKey.trim()}` };
-    body = { model, store: false, max_completion_tokens: 512, messages: [{ role: "system", content: INSTRUCTIONS }, { role: "user", content: user }], ...(!custom ? { reasoning_effort: "none" } : {}), ...(strategy === "schema" ? { response_format: { type: "json_schema", json_schema: { name: "invoice", strict: true, schema: HOSTED_SCHEMA } } } : {}) };
+    body = { model, store: false, max_completion_tokens: maxTokens, messages: [{ role: "system", content: system }, { role: "user", content: user }], ...(!custom ? { reasoning_effort: model.startsWith("gpt-6.2-") ? "low" : "none" } : {}), ...(strategy === "schema" ? { response_format: { type: "json_schema", json_schema: { name: "invoice", strict: true, schema: HOSTED_SCHEMA } } } : {}) };
   } else if (candidate.provider === "anthropic") {
     url = "https://api.anthropic.com/v1/messages";
     headers = { "x-api-key": apiKey.trim(), "anthropic-version": "2023-06-01" };
-    body = { model, max_tokens: 512, system: INSTRUCTIONS, messages: [{ role: "user", content: user }], ...(!custom ? { temperature: 0 } : {}), ...(strategy === "schema" ? { output_config: { format: { type: "json_schema", schema: HOSTED_SCHEMA } } } : {}) };
+    body = { model, max_tokens: maxTokens, system, messages: [{ role: "user", content: user }], ...(!custom && !/^claude-(fable|opus|sonnet|haiku)-5/.test(model) ? { temperature: 0 } : {}), ...(strategy === "schema" ? { output_config: { format: { type: "json_schema", schema: HOSTED_SCHEMA } } } : {}) };
   } else {
     url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     headers = { "x-goog-api-key": apiKey.trim() };
-    body = { systemInstruction: { parts: [{ text: INSTRUCTIONS }] }, contents: [{ role: "user", parts: [{ text: user }] }], generationConfig: { maxOutputTokens: 512, ...(!custom ? { temperature: 0, thinkingConfig: { thinkingBudget: 0 } } : {}), ...(strategy === "schema" ? { responseMimeType: "application/json", responseJsonSchema: HOSTED_SCHEMA } : {}) } };
+    body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text: user }] }], generationConfig: { maxOutputTokens: maxTokens, ...(!custom && model.startsWith("gemini-2.5-") ? { temperature: 0, thinkingConfig: { thinkingBudget: 0 } } : {}), ...(strategy === "schema" ? { responseMimeType: "application/json", responseJsonSchema: HOSTED_SCHEMA } : {}) } };
   }
   try {
     const res = await fetcher(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(25_000), cache: "no-store", redirect: "error" });
@@ -63,9 +66,13 @@ export async function runHosted(candidateId: string, text: string, strategy: Str
     }
     // A provider response should never contain the bearer credential. Do not save it if it does.
     if (response.includes(apiKey.trim()) || actual.includes(apiKey.trim()) || (typeof reason === "string" && reason.includes(apiKey.trim()))) return failure("Provider returned credential-like content; response was discarded.");
-    const metadata: HostedMetadata = { provider: candidate.provider, requestedModel: model, actualModel: actual.slice(0,160), adapterVersion: "hosted-v1", outputBudget: 512, temperature: custom || candidate.provider === "openai" ? null : 0, seed: null, reasoning: custom ? null : candidate.provider === "openai" ? "none" : candidate.provider === "gemini" ? "thinkingBudget=0" : null, estimatedCostUsd: estimatedCost(candidate,input,output), priceSource: candidate.pricing?.url ?? null, priceChecked: candidate.pricing?.checked ?? null };
+    const metadata: HostedMetadata = { provider: candidate.provider, requestedModel: model, actualModel: actual.slice(0,160), adapterVersion: "hosted-v1", outputBudget: maxTokens, temperature: custom || candidate.provider === "openai" || /^claude-(fable|opus|sonnet|haiku)-5/.test(model) || model.startsWith("gemini-4-") ? null : 0, seed: null, reasoning: custom ? null : candidate.provider === "openai" ? (model.startsWith("gpt-6.2-") ? "low" : "none") : candidate.provider === "gemini" && model.startsWith("gemini-2.5-") ? "thinkingBudget=0" : null, estimatedCostUsd: estimatedCost(candidate,input,output), priceSource: candidate.pricing?.url ?? null, priceChecked: candidate.pricing?.checked ?? null };
     return { response: response.slice(0,100_000), latencyMs: Math.round(performance.now()-started), inputTokens: input, outputTokens: output, complete: ["stop", "end_turn", "STOP"].includes(reason) && response.length > 0 && response.length <= 100_000, finishReason: typeof reason === "string" ? reason.slice(0,100) : "unknown", modelDigest: null, hosted: metadata };
   } catch {
     return failure("Provider connection failed or exceeded 25 seconds. No automatic retry was attempted; check provider usage before retrying.");
   }
+}
+
+export async function runHostedPrompt(candidateId: string, prompt: string, apiKey: string, fetcher: typeof fetch = fetch): Promise<Generation> {
+  return runHosted(candidateId,prompt,"plain",apiKey,fetcher,{system:"You are a helpful assistant. Be clear, acknowledge uncertainty, and do not fabricate facts. Do not claim access to tools you were not given.",maxTokens:1024});
 }
