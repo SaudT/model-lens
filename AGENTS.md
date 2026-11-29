@@ -162,3 +162,29 @@ No Python venv. Node/npm only.
 2. Add id to `View` type and `NAV_ITEMS` in `sidebar.tsx`.
 3. Add case in `dashboard.tsx` `ViewContent` and `VIEW_TITLES`.
 4. Update `README.md` features section if user-facing.
+
+## Extraction Lab (current primary workflow)
+
+The app now opens on `extraction-lab`. This is the main product direction; the four original tools are supporting/legacy views. Keep client-side sidebar navigation. Visited views stay mounted to preserve drafts.
+
+- `src/lib/extraction/dataset.ts`: versioned synthetic text invoices, references, schema.
+- `scoring.ts`: strict deterministic grading and independent rules baseline.
+- `experiment.ts`: artifact types, dataset hash, metrics and validated import.
+- `ollama.ts`: fixed-loopback local inference; selected model must already be installed.
+- `src/app/actions/extraction.ts`: bounded case-based server action, disabled unless `MODELLENS_ENABLE_OLLAMA=1`.
+- `src/components/views/extraction-lab.tsx`: browser runner, checkpoints, evidence inspection.
+- `evals/run_extraction.ts`: free CLI runner and findings report; no `.env.eval` or judge.
+
+Bump dataset/prompt/scorer versions when their semantics change. Never pass reference answers to inference or fabricate benchmark measurements. Local API fees are zero but hardware/electricity are unmeasured. Treat interrupted, truncated, and failed requests distinctly. The legacy demo snapshot must remain labeled unverified.
+
+Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` after changes. Do not run the legacy paid eval CLI unless paid calls are explicitly requested.
+
+## Hosted extraction providers
+
+`models.ts` resolves curated/custom IDs; `hosted.ts` calls fixed official endpoints with visitor-supplied keys; `prompt.ts` shares unchanged extraction instructions with Ollama. Hosted calls are browser-orchestrated via `runHostedExtraction`; the CLI is local-only. Keys stay in page memory unless the user explicitly opts into localStorage. Never read provider keys from environment variables, return provider error bodies, log credentials, or put them in experiment artifacts. Native hosted schemas use basic nullable types; grading remains strict. Custom model sampling and reasoning use provider defaults; record actual request settings in hosted provenance. Unknown usage/prices must remain null, never zero. Do not perform billable integration tests without explicit authorization.
+
+## Beginner learning site (supersedes prior primary workflow)
+
+The main product is now a beginner learning site. Default view is `start`; main navigation is Start, Model guide, Learn, Examples, Sandbox, Cost lab. Invoice extraction and token analysis remain supporting exercises. Keep hash-based client navigation and preserve visited views.
+
+Learning components live in `src/components/learning`; content, dated official model sources, price schedules and actual recorded examples live in `src/lib/learning`. Use this registry for current learning prices; older comparison registries are legacy. Recommendations are editorial and must not pretend to be measured rankings. Never fabricate example responses or usage. The sample generator is maintainer-only, billable, journaled and capped; do not run it or legacy paid evals without authorization. Public learning and recorded examples make no inference calls. Live prompts require visitor keys; never add owner-key fallback. Run tests, lint, typecheck and build. See README for current user/deployment documentation.

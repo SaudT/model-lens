@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "budgetCeilingUsd": 2,
+  "rows": [
+    {
+      "task": "writing",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-11-29T19:35:59.463Z",
+      "generation": {
+        "response": "Hi there,\n\nWe’re sorry your order will arrive two days later than expected. We know delays can be frustrating. If you have any questions or need help, please reach out to our support team. We’re happy to help.",
+        "latencyMs": 3257,
+        "inputTokens": 84,
+        "outputTokens": 49,
+        "complete": true,
+        "finishReason": "stop",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "openai",
+          "requestedModel": "gpt-6.2-sol",
+          "actualModel": "gpt-6.2-sol",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": "low",
+          "estimatedCostUsd": 0.000658,
+          "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "summary",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-11-29T19:36:00.995Z",
+      "generation": {
+        "response": "- **Decision:** The team chose to launch on Friday.\n- **Owner:** Maya owns the help page.\n- **Unknowns:** The pricing page still needs an owner, and support coverage hasn’t been decided.",
+        "latencyMs": 1531,
+        "inputTokens": 89,
+        "outputTokens": 46,
+        "complete": true,
+        "finishReason": "stop",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "openai",
+          "requestedModel": "gpt-6.2-sol",
+          "actualModel": "gpt-6.2-sol",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": "low",
+          "estimatedCostUsd": 0.000638,
+          "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "code",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-11-29T19:36:03.121Z",
+      "generation": {
+        "response": "```python\ndef unique_in_order(items):\n    return list(dict.fromkeys(items))\n\n\nassert unique_in_order([]) == []\nassert unique_in_order([3, 1, 3, 2, 1]) == [3, 1, 2]\n```\n\n`dict.fromkeys` creates one key per distinct value, and dictionaries preserve insertion order, so the result keeps each value’s first occurrence.\n\nItems must be hashable because they become dictionary keys. Integers, strings, and tuples of hashable values work; lists and dictionaries are unhashable and raise `TypeError`.",
+        "latencyMs": 2125,
+        "inputTokens": 92,
+        "outputTokens": 124,
+        "complete": true,
+        "finishReason": "stop",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "openai",
+          "requestedModel": "gpt-6.2-sol",
+          "actualModel": "gpt-6.2-sol",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": "low",
+          "estimatedCostUsd": 0.001424,
+          "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "extraction",
+      "model": "gpt-6.2-sol",
+      "recordedAt": "2026-11-29T19:36:04.301Z",
+      "generation": {
+        "response": "{\n  \"vendor\": \"Twin Rivers\",\n  \"invoiceNumber\": \"TR-4\",\n  \"dueDate\": null,\n  \"currency\": \"USD\",\n  \"total\": null\n}",
+        "latencyMs": 1178,
+        "inputTokens": 112,
+        "outputTokens": 43,
+        "complete": true,
+        "finishReason": "stop",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "openai",
+          "requestedModel": "gpt-6.2-sol",
+          "actualModel": "gpt-6.2-sol",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": "low",
+          "estimatedCostUsd": 0.000654,
+          "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "writing",
+      "model": "gpt-6.1-terra",
+      "recordedAt": "2026-11-29T19:36:05.988Z",
+      "generation": {
+        "response": "Hi,\n\nWe’re sorry, but your order will arrive two days later than expected. If you have any questions or need help, please contact our support team. We’re here to help.\n\nThank you for your patience.",
+        "latencyMs": 1686,
+        "inputTokens": 84,
+        "outputTokens": 47,
+        "complete": true,
+        "finishReason": "stop",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "openai",
+          "requestedModel": "gpt-6.1-terra",
+          "actualModel": "gpt-6.1-terra",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": "none",
+          "estimatedCostUsd": 0.000319,
+          "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "summary",
+      "model": "gpt-6.1-terra",
+      "recordedAt": "2026-11-29T19:36:07.855Z",
+      "generation": {
+        "response": "- **Decision:** Launch on Friday.\n- **Owners:** Maya owns the help page; the pricing page still needs an owner.\n- **Unknown:** Support coverage has not been decided.",
+        "latencyMs": 1865,
+        "inputTokens": 89,
+        "outputTokens": 40,
+        "complete": true,
+        "finishReason": "stop",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "openai",
+          "requestedModel": "gpt-6.1-terra",
+          "actualModel": "gpt-6.1-terra",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": "none",
+          "estimatedCostUsd": 0.000289,
+          "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "code",
+      "model": "gpt-6.1-terra",
+      "recordedAt": "2026-11-29T19:36:10.551Z",
+      "generation": {
+        "response": "```python\ndef unique_in_order(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n\n\nassert unique_in_order([]) == []\nassert unique_in_order([3, 1, 3, 2, 1]) == [3, 1, 2]\n```\n\nItems must be hashable because the function stores them in a set. Unhashable values, such as lists and dictionaries, raise a `TypeError`.",
+        "latencyMs": 2695,
+        "inputTokens": 92,
+        "outputTokens": 118,
+        "complete": true,
+        "finishReason": "stop",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "openai",
+          "requestedModel": "gpt-6.1-terra",
+          "actualModel": "gpt-6.1-terra",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": "none",
+          "estimatedCostUsd": 0.000682,
+          "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "extraction",
+      "model": "gpt-6.1-terra",
+      "recordedAt": "2026-11-29T19:36:11.749Z",
+      "generation": {
+        "response": "{\"vendor\":\"Twin Rivers\",\"invoiceNumber\":\"TR-4\",\"dueDate\":null,\"currency\":\"USD\",\"total\":null}",
+        "latencyMs": 1197,
+        "inputTokens": 112,
+        "outputTokens": 29,
+        "complete": true,
+        "finishReason": "stop",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "openai",
+          "requestedModel": "gpt-6.1-terra",
+          "actualModel": "gpt-6.1-terra",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": "none",
+          "estimatedCostUsd": 0.000257,
+          "priceSource": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "writing",
+      "model": "claude-sonnet-5-5",
+      "recordedAt": "2026-11-29T19:36:16.001Z",
+      "generation": {
+        "response": "**Subject:** An update on your order\n\nHi there,\n\nWe're sorry, but your order will arrive two days later than planned. We know this isn't the news you were hoping for, and we truly appreciate your patience.\n\nIf you have any questions or need help, our support team is happy to assist.\n\nWarm regards,\nThe [Company] Team\n\n*(About 55 words. It makes no promise of compensation and gives no specific delivery date.)*",
+        "latencyMs": 4250,
+        "inputTokens": 125,
+        "outputTokens": 524,
+        "complete": true,
+        "finishReason": "end_turn",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "anthropic",
+          "requestedModel": "claude-sonnet-5-5",
+          "actualModel": "claude-sonnet-5-5",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": null,
+          "estimatedCostUsd": 0.00549,
+          "priceSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "summary",
+      "model": "claude-sonnet-5-5",
+      "recordedAt": "2026-11-29T19:36:17.322Z",
+      "generation": {
+        "response": "- **Decisions:** The team chose a Friday launch.\n- **Owners:** Maya owns the help page. The pricing page still has no owner.\n- **Unknowns:** No decision was made on support coverage, and the pricing page owner is still to be determined.",
+        "latencyMs": 1319,
+        "inputTokens": 136,
+        "outputTokens": 85,
+        "complete": true,
+        "finishReason": "end_turn",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "anthropic",
+          "requestedModel": "claude-sonnet-5-5",
+          "actualModel": "claude-sonnet-5-5",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": null,
+          "estimatedCostUsd": 0.001122,
+          "priceSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "code",
+      "model": "claude-sonnet-5-5",
+      "recordedAt": "2026-11-29T19:36:21.157Z",
+      "generation": {
+        "response": "```python\ndef unique_in_order(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n\n\ndef test_unique_in_order():\n    assert unique_in_order([]) == []\n    assert unique_in_order([3, 1, 3, 2, 1]) == [3, 1, 2]\n\n\ntest_unique_in_order()\n```\n\n**Hashable limitation:** The function tracks seen values in a `set`, which requires each item to be hashable. Immutable types like ints, strings, and tuples of hashables work. Unhashable types like lists, dicts, and sets raise `TypeError`, e.g. `unique_in_order([[1], [1]])`.\n\nAlso, items are compared by hash and equality, so `1`, `1.0`, and `True` count as duplicates. Only the first one seen is kept.\n\nFor unhashable items, you could use a slower list-based check (`item not in result`, O(n²)), but that's a different tradeoff.",
+        "latencyMs": 3833,
+        "inputTokens": 142,
+        "outputTokens": 472,
+        "complete": true,
+        "finishReason": "end_turn",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "anthropic",
+          "requestedModel": "claude-sonnet-5-5",
+          "actualModel": "claude-sonnet-5-5",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": null,
+          "estimatedCostUsd": 0.005004,
+          "priceSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "extraction",
+      "model": "claude-sonnet-5-5",
+      "recordedAt": "2026-11-29T19:36:22.387Z",
+      "generation": {
+        "response": "{\"vendor\":\"Twin Rivers\",\"invoiceNumber\":\"TR-4\",\"dueDate\":null,\"currency\":\"USD\",\"total\":null}",
+        "latencyMs": 1227,
+        "inputTokens": 177,
+        "outputTokens": 50,
+        "complete": true,
+        "finishReason": "end_turn",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "anthropic",
+          "requestedModel": "claude-sonnet-5-5",
+          "actualModel": "claude-sonnet-5-5",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": null,
+          "estimatedCostUsd": 0.000854,
+          "priceSource": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "writing",
+      "model": "claude-haiku-5-5",
+      "recordedAt": "2026-11-29T19:36:24.014Z",
+      "generation": {
+        "response": "Here's a warm, clear version:\n\n\"Dear Customer, thank you for your patience. Unfortunately, your order will be about two days later than originally expected, and we truly apologize for the inconvenience. We know waiting isn't easy, and we appreciate your understanding. If you have any questions or need assistance, please don't hesitate to contact our support team. We're here to help.\"",
+        "latencyMs": 1626,
+        "inputTokens": 125,
+        "outputTokens": 120,
+        "complete": true,
+        "finishReason": "end_turn",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "anthropic",
+          "requestedModel": "claude-haiku-5-5",
+          "actualModel": "claude-haiku-5-5",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": null,
+          "estimatedCostUsd": 0.0000725,
+          "priceSource": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "summary",
+      "model": "claude-haiku-5-5",
+      "recordedAt": "2026-11-29T19:36:24.722Z",
+      "generation": {
+        "response": "- **Decisions:** The team chose a Friday launch.\n- **Owners:** Maya owns the help page. The pricing page has no owner yet.\n- **Unknowns:** No decision has been made on support coverage.",
+        "latencyMs": 707,
+        "inputTokens": 136,
+        "outputTokens": 72,
+        "complete": true,
+        "finishReason": "end_turn",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "anthropic",
+          "requestedModel": "claude-haiku-5-5",
+          "actualModel": "claude-haiku-5-5",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": null,
+          "estimatedCostUsd": 0.0000496,
+          "priceSource": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "code",
+      "model": "claude-haiku-5-5",
+      "recordedAt": "2026-11-29T19:36:27.445Z",
+      "generation": {
+        "response": "```python\ndef unique_in_order(items):\n    \"\"\"Return a new list with duplicates removed, keeping first occurrences.\"\"\"\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n\n\n# Tests\nassert unique_in_order([]) == []\nassert unique_in_order([3, 1, 3, 2, 1]) == [3, 1, 2]\nprint(\"All tests passed.\")\n```\n\n**Hashable-value limitation:** The function uses a `set` to track seen items, so every element must be hashable. Hashable objects (such as ints, strings, and tuples of hashables) can be stored in a set. Unhashable objects (such as lists, dicts, and sets) raise `TypeError`:\n\n```python\nunique_in_order([[1], [1]])  # TypeError: unhashable type: 'list'\n```\n\nA related point: membership in a set uses `hash()` and `==`, so values that compare equal are treated as duplicates. For example, `1`, `1.0`, and `True` are considered the same, and only the first one is kept.",
+        "latencyMs": 2721,
+        "inputTokens": 142,
+        "outputTokens": 537,
+        "complete": true,
+        "finishReason": "end_turn",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "anthropic",
+          "requestedModel": "claude-haiku-5-5",
+          "actualModel": "claude-haiku-5-5",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": null,
+          "estimatedCostUsd": 0.0002827,
+          "priceSource": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    },
+    {
+      "task": "extraction",
+      "model": "claude-haiku-5-5",
+      "recordedAt": "2026-11-29T19:36:28.132Z",
+      "generation": {
+        "response": "```json\n{\n  \"vendor\": \"Twin Rivers\",\n  \"invoiceNumber\": \"TR-4\",\n  \"dueDate\": null,\n  \"currency\": \"USD\",\n  \"total\": null\n}\n```",
+        "latencyMs": 685,
+        "inputTokens": 177,
+        "outputTokens": 69,
+        "complete": true,
+        "finishReason": "end_turn",
+        "modelDigest": null,
+        "hosted": {
+          "provider": "anthropic",
+          "requestedModel": "claude-haiku-5-5",
+          "actualModel": "claude-haiku-5-5",
+          "adapterVersion": "hosted-v1",
+          "outputBudget": 1024,
+          "temperature": null,
+          "seed": null,
+          "reasoning": null,
+          "estimatedCostUsd": 0.0000522,
+          "priceSource": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "priceChecked": "2026-11-29"
+        }
+      }
+    }
+  ]
+}
